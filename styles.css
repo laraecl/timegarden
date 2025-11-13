@@ -33,6 +33,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Aria
 .modal[hidden]{display:none !important}
 .modal-content{background:#fff;border-radius:16px;max-width:520px;width:92%;padding:16px;display:grid;gap:10px}
 .modal-content textarea{min-height:120px;padding:10px;border:1px solid #e5e7eb;border-radius:10px}
+.modal-content input{padding:10px;border:1px solid #e5e7eb;border-radius:10px}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px}
 .modal-actions button{padding:8px 12px;border:none;border-radius:10px}
 #cancelSeed{background:#f3f4f6}
@@ -40,5 +41,8 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Aria
 .app-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;gap:10px;justify-content:center;padding:10px}
 .app-footer button{padding:8px 12px;border:none;border-radius:10px;background:#f3f4f6}
 .container{padding-bottom:84px}
+/* Upcoming seed visual hint */
+.seed-upcoming{opacity:.9;border-style:dashed}
+.seed-upcoming .seed-badge{filter:saturate(.7)}
 @media (max-width:768px){.milestone-grid{grid-template-columns:repeat(2,1fr)}.seeds-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:420px){.seeds-grid{grid-template-columns:1fr}}

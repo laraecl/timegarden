@@ -54,17 +54,23 @@ function renderMilestone(profile){
   qs('mHours').textContent = d.hours;
 }
 
-function growthLevel(createdAt){
-  const start = new Date(createdAt).getTime();
+function growthLevel(seed){
+  const start = new Date(seed.publishDate || seed.createdAt).getTime();
   const now = Date.now();
   const span = 1000*60*60*24*90;
-  const lvl = Math.min(1,(now-start)/span);
+  const lvl = now < start ? 0 : Math.min(1,(now-start)/span);
   return Math.round(lvl*100);
 }
 
 function seedColor(level){
   const hue = 140 - Math.round(level*0.9);
   return `hsl(${hue},70%,70%)`;
+}
+
+function daysUntil(dateStr){
+  const now = new Date();
+  const target = new Date(dateStr);
+  return Math.max(0, Math.ceil((target - now)/ (1000*60*60*24)));
 }
 
 function renderSeeds(){
@@ -78,7 +84,7 @@ function renderSeeds(){
     top.className='seed-top';
     const badge = document.createElement('div');
     badge.className='seed-badge';
-    const lvl = growthLevel(s.createdAt);
+    const lvl = growthLevel(s);
     badge.style.background = seedColor(lvl);
     const txt = document.createElement('div');
     txt.className='seed-text';
@@ -87,7 +93,14 @@ function renderSeeds(){
     top.appendChild(txt);
     const meta = document.createElement('div');
     meta.className='seed-meta';
-    meta.textContent = `Blooming: ${lvl}%`;
+    const start = new Date(s.publishDate || s.createdAt);
+    if(Date.now() < start.getTime()){
+      const days = daysUntil(start.toISOString());
+      meta.textContent = `Sprouting in ${days} days`;
+      card.classList.add('seed-upcoming');
+    } else {
+      meta.textContent = `Blooming: ${lvl}%`;
+    }
     card.appendChild(top);
     card.appendChild(meta);
     grid.appendChild(card);
@@ -117,15 +130,24 @@ function init(){
     renderMilestone(profile);
     renderSeeds();
   };
-  qs('addSeed').onclick = ()=>{ showModal(true) };
+  qs('addSeed').onclick = ()=>{ 
+    const d = new Date();
+    const yyyyMmDd = new Date(d.getFullYear(), d.getMonth(), d.getDate()).toISOString().slice(0,10);
+    if(qs('seedPublishDate')) qs('seedPublishDate').value = yyyyMmDd;
+    showModal(true);
+  };
   qs('cancelSeed').onclick = ()=>{ showModal(false) };
   qs('saveSeed').onclick = ()=>{
     const text = qs('seedText').value.trim();
     if(!text) return;
+    const pd = qs('seedPublishDate').value;
     const seeds = loadSeeds();
-    seeds.unshift({ id: String(Date.now()), childId: 'profile', content: text, createdAt: new Date().toISOString() });
+    const seed = { id: String(Date.now()), childId: 'profile', content: text, createdAt: new Date().toISOString() };
+    if(pd) seed.publishDate = new Date(pd).toISOString();
+    seeds.unshift(seed);
     saveSeeds(seeds);
     qs('seedText').value='';
+    if(qs('seedPublishDate')) qs('seedPublishDate').value='';
     showModal(false);
     renderSeeds();
   };
