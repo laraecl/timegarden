@@ -1,0 +1,44 @@
+:root{--bg:#f9f6fb;--text:#2b2b2b;--accent:#ff8fb1;--accent2:#9ee7d3;--card:#ffffff;--muted:#6b7280}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.app-header{position:sticky;top:0;background:linear-gradient(90deg,#ffe3ee,#e8fff6);padding:14px;text-align:center;border-bottom:1px solid #eee}
+.app-header h1{margin:0;font-weight:700}
+.container{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.profile-card,.milestone-card,.seeds-card{background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06);padding:16px}
+.profile-form{display:grid;grid-template-columns:1fr;gap:12px}
+.profile-form input{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px}
+.profile-form button{padding:10px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff}
+.milestone-info{display:grid;gap:12px}
+.milestone-title{font-size:18px;color:var(--muted)}
+.milestone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.box{background:linear-gradient(180deg,#fff,#fff6fa);border:1px solid #f1f5f9;border-radius:14px;padding:12px;text-align:center}
+.box{transition:transform .2s ease}
+.box:active{transform:scale(.98)}
+.num{font-size:24px;font-weight:700;color:#ec4899}
+.label{font-size:12px;color:var(--muted)}
+.seeds-header{display:flex;justify-content:space-between;align-items:center}
+.seeds-header button{padding:8px 12px;border:none;border-radius:10px;background:var(--accent2);color:#0b6452}
+.seeds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seed-card{border-radius:16px;padding:12px;background:linear-gradient(180deg,#eafff7,#fff);border:1px solid #d1fae5;display:flex;flex-direction:column;gap:8px}
+.seed-card{transition:transform .2s ease}
+.seed-card:active{transform:scale(.98)}
+.seed-top{display:flex;align-items:center;gap:8px}
+.seed-badge{width:28px;height:28px;border-radius:50%;background:#9ee7d3}
+.seed-badge{transition:background .6s ease}
+.seed-text{font-size:14px}
+.seed-meta{font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.modal{z-index:1000}
+.modal[hidden]{display:none !important}
+.modal-content{background:#fff;border-radius:16px;max-width:520px;width:92%;padding:16px;display:grid;gap:10px}
+.modal-content textarea{min-height:120px;padding:10px;border:1px solid #e5e7eb;border-radius:10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px}
+.modal-actions button{padding:8px 12px;border:none;border-radius:10px}
+#cancelSeed{background:#f3f4f6}
+#saveSeed{background:var(--accent);color:#fff}
+.app-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;gap:10px;justify-content:center;padding:10px}
+.app-footer button{padding:8px 12px;border:none;border-radius:10px;background:#f3f4f6}
+.container{padding-bottom:84px}
+@media (max-width:768px){.milestone-grid{grid-template-columns:repeat(2,1fr)}.seeds-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.seeds-grid{grid-template-columns:1fr}}

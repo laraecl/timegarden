@@ -1,0 +1,10 @@
+{
+  "name": "Time Garden",
+  "short_name": "TimeGarden",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f9f6fb",
+  "theme_color": "#ff8fb1",
+  "icons": []
+}
+

@@ -1,0 +1,16 @@
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open('tg-cache-v2').then(c=>c.addAll([
+    '/',
+    '/index.html',
+    '/styles.css',
+    '/app.js',
+    '/manifest.json'
+  ])));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!=='tg-cache-v2').map(k=>caches.delete(k)))));
+});
+self.addEventListener('fetch',e=>{
+  e.respondWith(caches.match(e.request).then(res=>res||fetch(e.request)));
+});
+
