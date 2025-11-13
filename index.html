@@ -11,6 +11,7 @@
     <header class="app-header">
       <h1>🌸 Time Garden</h1>
     </header>
+    <div id="petalLayer" class="petals-layer"></div>
     <main class="container">
       <section class="profile-card" id="profileCard">
         <h2>Child Profile</h2>
@@ -28,9 +29,9 @@
       </section>
 
       <section class="milestone-card" id="milestoneCard" hidden>
-        <h2>🌱 Time Until Next Milestone</h2>
+        <div class="milestone-title" id="milestoneTitle"></div>
+        <h2 class="milestone-subtitle">🌱 Time Until Next Milestone</h2>
         <div class="milestone-info">
-          <div class="milestone-title" id="milestoneTitle"></div>
           <div class="milestone-grid">
             <div class="box"><div class="num" id="mMonths">0</div><div class="label">months</div></div>
             <div class="box"><div class="num" id="mWeeks">0</div><div class="label">weeks</div></div>
@@ -57,6 +58,10 @@
           Publish Date
           <input type="date" id="seedPublishDate" />
         </label>
+        <label>
+          Bloom Duration (days)
+          <input type="number" id="seedBloomDays" min="1" max="3650" placeholder="90" />
+        </label>
         <div class="modal-actions">
           <button id="cancelSeed">Cancel</button>
           <button id="saveSeed">Save</button>
@@ -66,6 +71,7 @@
 
     <footer class="app-footer">
       <button id="openSettings">Settings</button>
+      <button id="editChildBtn">Edit Child</button>
       <button id="shareBtn">Share</button>
       <button id="timelineBtn">Timeline</button>
     </footer>
